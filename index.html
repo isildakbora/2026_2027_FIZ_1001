@@ -76,7 +76,6 @@ const DATA = {"tr": [{"w": "H1", "title": "H1 · Ölçme, Birimler ve Vektörler
 const DECK = { tr: 'FIZ1001_Soru_Cozum_TR.html', en: 'FIZ1001_Soru_Cozum_EN.html' };
 const DECK2 = { tr: 'FIZ1001_MT2_Soru_Cozum_TR.html', en: 'FIZ1001_MT2_Soru_Cozum_EN.html' };
 const NOTE_PAGE = 'FIZ1001_Egik_Atis_Hava_Surtunmeli.html';
-const NOTE7 = 'FIZ1001_Week7_Notes.pdf';
 const T = {
   tr: { ttl:'FIZ1001 · Arasınav Soru Çözümleri', lead:'1. Arasınav: 2014–2019 arası 16 sınav, 373 soru. 2. Arasınav: momentum, kütle merkezi ve sabit eksen etrafında dönme, 30 soru. Bir bölüme ya da doğrudan bir konuya gir; soruyu önce kendin çöz, sonra çözümü adım adım aç.',
         mt2K:'2. ARASINAV · 30 SORU', mt2T:'Momentum, Kütle Merkezi ve Dönme', mt2Rows:[['Momentum ve itme',5,4],['Çarpışmalar',5,14],['Kütle merkezi',5,25],['Açısal kinematik',5,36],['Eylemsizlik momenti',3,46],['Dönme enerjisi',2,52],['Tork ve τ = Iα',3,56],['Yuvarlanma',2,62]], mt1K:'1. Arasınav',
@@ -84,7 +83,7 @@ const T = {
         go:'Sorulara git', q:'soru', wk:'Hafta',
         notesK:'DERS NOTU · TR/EN', notesT:'Hava Sürtünmeli Eğik Atış',
         notesD:'Doğrusal sürtünme modeli: kapalı çözüm, menzil–tepe–en iyi açı karşılaştırması, çözümlü örnek, 6 şekil.',
-        notesGo:'Notu aç', n7K:'DERS NOTU · EN · PDF', n7T:'Momentum, Çarpışmalar ve Kütle Merkezi', n7D:'7. hafta ders notu (İngilizce): momentum ve itme, yalıtılmış ve yalıtılmamış sistemler, bir ve iki boyutta çarpışmalar, kütle merkezi ve hareketi; çözümlü örnekler.', n7P:'sayfa',
+        notesGo:'Notu aç',
         note:'Her soruda önce şıkkı seçersin, sonra <code>→</code> ile çözüm adımları açılır. 1. Arasınav çözümleri Claude Opus 5.5, 2. Arasınav çözümleri Claude Fable 5.2 ile denetlendi; şekiller el çizimi SVG. Dosyalar tek parça, internet bağlantısı gerekmez.' },
   en: { ttl:'FIZ1001 · Midterm Solutions', lead:'Midterm 1: 16 exams 2014–2019, 373 questions. Midterm 2: momentum, centre of mass and rotation about a fixed axis, 30 questions. Open a part or jump to a single topic; try the question first, then open the solution step by step.',
         mt2K:'MIDTERM 2 · 30 QUESTIONS', mt2T:'Momentum, Centre of Mass and Rotation', mt2Rows:[['Momentum and impulse',5,4],['Collisions',5,14],['Centre of mass',5,25],['Angular kinematics',5,36],['Moment of inertia',3,46],['Rotational energy',2,52],['Torque and τ = Iα',3,56],['Rolling',2,62]], mt1K:'Midterm 1',
@@ -92,7 +91,7 @@ const T = {
         go:'Go to questions', q:'questions', wk:'Week',
         notesK:'LECTURE NOTE · TR/EN', notesT:'Projectile Motion with Air Drag',
         notesD:'Linear drag model: closed-form solution, range–apex–best-angle comparison, worked example, 6 figures.',
-        notesGo:'Open the note', n7K:'LECTURE NOTE · EN · PDF', n7T:'Momentum, Collisions and the Centre of Mass', n7D:'Week 7 lecture note: momentum and impulse, isolated and nonisolated systems, collisions in one and two dimensions, the centre of mass and its motion; worked examples.', n7P:'pages',
+        notesGo:'Open the note',
         note:'Answer first, then press <code>→</code> to reveal the solution steps. Midterm 1 solutions reviewed with Claude Opus 5.5, Midterm 2 solutions with Claude Fable 5.2; figures are hand-drawn SVG. Single files, no internet connection required.' }
 };
 // [açık zemin, kenarlık, koyu zemin, koyu kenarlık]
@@ -124,13 +123,6 @@ function render(){
       <p style="font-size:15px;line-height:1.5;color:var(--mut);margin:0 0 4px">${esc(t.notesD)}</p>
       <div class="foot"><b>${t.notesGo} →</b><span>10</span></div>
     </div>`;
-  const n7Card = `<div class="wk" style="--p:#fdf3dc;--pl:#f1dfae;--pd:#3a3121;--pdl:#5a4b2a">
-      <a class="go" href="${NOTE7}" aria-label="${esc(t.n7T)}"></a>
-      <div class="k">${t.n7K}</div>
-      <h3>${esc(t.n7T)}</h3>
-      <p style="font-size:15px;line-height:1.5;color:var(--mut);margin:0 0 4px">${esc(t.n7D)}</p>
-      <div class="foot"><b>${t.notesGo} →</b><span>31 ${t.n7P}</span></div>
-    </div>`;
   const f2 = DECK2[lang];
   const mt2Card = `<div class="wk" style="--p:#e0eefb;--pl:#c4dcf4;--pd:#1f2d3d;--pdl:#33506e">
       <a class="go" href="${f2}#3" aria-label="${esc(t.mt2T)}"></a>
@@ -150,7 +142,7 @@ function render(){
       <ul class="tps">${rows}</ul>
       <div class="foot"><b>${t.go} →</b><span>${w.n}</span></div>
     </div>`;
-  }).join('') + notesCard + n7Card + mt2Card;
+  }).join('') + notesCard + mt2Card;
 }
 function setLang(l){ lang = l; localStorage.setItem('fiz-lang', l); render(); }
 function tog(){
