@@ -76,6 +76,7 @@ const DATA = {"tr": [{"w": "H1", "title": "H1 · Ölçme, Birimler ve Vektörler
 const DECK = { tr: 'FIZ1001_Soru_Cozum_TR.html', en: 'FIZ1001_Soru_Cozum_EN.html' };
 const DECK3 = { tr: 'FIZ1001_Final_Soru_Cozum_TR.html', en: 'FIZ1001_Final_Soru_Cozum_EN.html' };
 const DECK2 = { tr: 'FIZ1001_MT2_Soru_Cozum_TR.html', en: 'FIZ1001_MT2_Soru_Cozum_EN.html' };
+const W11 = { deck: 'FIZ1001_Week11.html', pdf: 'FIZ1001_Week11_slides.pdf' };
 const W10 = { deck: 'FIZ1001_Week10.html', pdf: 'FIZ1001_Week10_slides.pdf' };
 const NOTE_PAGE = 'FIZ1001_Egik_Atis_Hava_Surtunmeli.html';
 const T = {
@@ -84,6 +85,7 @@ const T = {
         mt2K:'2. ARASINAV · 30 SORU', mt2T:'Momentum, Kütle Merkezi ve Dönme', mt2Rows:[['Momentum ve itme',5,4],['Çarpışmalar',5,14],['Kütle merkezi',5,25],['Açısal kinematik',5,36],['Eylemsizlik momenti',3,46],['Dönme enerjisi',2,52],['Tork ve τ = Iα',3,56],['Yuvarlanma',2,62]], mt1K:'1. Arasınav',
         meta:'<b>Prof. Dr. Bora Işıldak</b> · Fizik Bölümü · Yıldız Teknik Üniversitesi',
         go:'Sorulara git', q:'soru', wk:'Hafta',
+        w11K:'DERS · HAFTA 11', w11T:'Salınım hareketi', w11D:'Yay–kütle sistemi, x(t)=A cos(ωt+φ), salınıcının enerjisi, düzgün dairesel hareketle ilişki, basit sarkaç; 8 çözümlü problem. Ders dili İngilizce.',
         w10K:'DERS · HAFTA 10', w10T:'Statik denge', w10D:'İki denge koşulu, ağırlık merkezi, vücuttaki kaldıraçlar, merdiven ve sürtünme; 8 çözümlü problem. Ders dili İngilizce.', w10Deck:'Etkileşimli ders (HTML)', w10Pdf:'Slaytlar (PDF)',
         notesK:'DERS NOTU · TR/EN', notesT:'Hava Sürtünmeli Eğik Atış',
         notesD:'Doğrusal sürtünme modeli: kapalı çözüm, menzil–tepe–en iyi açı karşılaştırması, çözümlü örnek, 6 şekil.',
@@ -94,6 +96,7 @@ const T = {
         mt2K:'MIDTERM 2 · 30 QUESTIONS', mt2T:'Momentum, Centre of Mass and Rotation', mt2Rows:[['Momentum and impulse',5,4],['Collisions',5,14],['Centre of mass',5,25],['Angular kinematics',5,36],['Moment of inertia',3,46],['Rotational energy',2,52],['Torque and τ = Iα',3,56],['Rolling',2,62]], mt1K:'Midterm 1',
         meta:'<b>Prof. Dr. Bora Işıldak</b> · Physics Department · Yildiz Technical University',
         go:'Go to questions', q:'questions', wk:'Week',
+        w11K:'LECTURE · WEEK 11', w11T:'Oscillatory motion', w11D:'The block on a spring, x(t)=A cos(ωt+φ), energy of the oscillator, the link to uniform circular motion, the simple pendulum; 8 worked problems.',
         w10K:'LECTURE · WEEK 10', w10T:'Static equilibrium', w10D:'The two equilibrium conditions, centre of gravity, levers in the body, ladders and friction; 8 worked problems.', w10Deck:'Interactive lecture (HTML)', w10Pdf:'Slides (PDF)',
         notesK:'LECTURE NOTE · TR/EN', notesT:'Projectile Motion with Air Drag',
         notesD:'Linear drag model: closed-form solution, range–apex–best-angle comparison, worked example, 6 figures.',
@@ -129,6 +132,14 @@ function render(){
       <p style="font-size:15px;line-height:1.5;color:var(--mut);margin:0 0 4px">${esc(t.notesD)}</p>
       <div class="foot"><b>${t.notesGo} →</b><span>10</span></div>
     </div>`;
+  const w11Card = `<div class="wk" style="--p:#e6eefb;--pl:#c9d9f3;--pd:#1d2738;--pdl:#33476a">
+      <a class="go" href="${W11.deck}" aria-label="${esc(t.w11T)}"></a>
+      <div class="k">${t.w11K}</div>
+      <h3>${esc(t.w11T)}</h3>
+      <p style="font-size:15px;line-height:1.5;color:var(--mut);margin:0 0 4px">${esc(t.w11D)}</p>
+      <ul class="tps"><li><a href="${W11.deck}"><span>${esc(t.w10Deck)}</span><i>48</i></a></li><li><a href="${W11.pdf}"><span>${esc(t.w10Pdf)}</span><i>57</i></a></li></ul>
+      <div class="foot"><b>${esc(t.w10Deck)} →</b><span>15.1–15.5</span></div>
+    </div>`;
   const w10Card = `<div class="wk" style="--p:#e4f5e6;--pl:#c6e6cb;--pd:#1e3124;--pdl:#34573d">
       <a class="go" href="${W10.deck}" aria-label="${esc(t.w10T)}"></a>
       <div class="k">${t.w10K}</div>
@@ -153,7 +164,7 @@ function render(){
       <ul class="tps">${t.mt2Rows.map(r => `<li><a href="${f2}#${r[2]}"><span>${esc(r[0])}</span><i>${r[1]}</i></a></li>`).join('')}</ul>
       <div class="foot"><b>${t.go} →</b><span>30</span></div>
     </div>`;
-  document.getElementById('grid').innerHTML = w10Card + finCard + d.map((w,i) => {
+  document.getElementById('grid').innerHTML = w11Card + w10Card + finCard + d.map((w,i) => {
     const rows = w.rows.map(r =>
       `<li><a href="${f}#${r.h}"><span>${esc(r.t)}</span><i>${r.n}</i></a></li>`).join('');
     const c = PASTEL[i % PASTEL.length];
