@@ -87,7 +87,7 @@ const DATA = {"tr": [{"w": "H1", "title": "H1 · Ölçme, Birimler ve Vektörler
 const DECK = { tr: 'FIZ1001_Soru_Cozum_TR.html', en: 'FIZ1001_Soru_Cozum_EN.html' };
 const DECK3 = { tr: 'FIZ1001_Final_Soru_Cozum_TR.html', en: 'FIZ1001_Final_Soru_Cozum_EN.html' };
 const DECK2 = { tr: 'FIZ1001_MT2_Soru_Cozum_TR.html', en: 'FIZ1001_MT2_Soru_Cozum_EN.html' };
-// [hafta, TR konu, EN konu, slayt PDF var mı, ders notu PDF var mı, S&J bölümleri]
+// [hafta, TR konu, EN konu, slayt PDF var mı, (kullanılmıyor), S&J bölümleri]
 const LECT = [
   [1,'Ölçme ve matematiksel araçlar','Physics and measurement, calculus tools',1,1,'1, B'],
   [2,'Vektörler; bir ve iki boyutta hareket','Vectors; motion in one and two dimensions',1,1,'2–4'],
@@ -103,22 +103,22 @@ const LECT = [
 ];
 const NOTE_PAGE = 'FIZ1001_Egik_Atis_Hava_Surtunmeli.html';
 const T = {
-  tr: { ttl:'FIZ1001 · Dersler ve Sınav Çözümleri', lead:'Dersler: 11 haftanın etkileşimli dersleri, PDF slaytları ve ders notları. Final: 2015–2023 final ve mazeret sınavlarından 65 soru, tüm konular. 1. Arasınav: 2014–2019 arası 16 sınav, 373 soru. 2. Arasınav: momentum, kütle merkezi ve sabit eksen etrafında dönme, 30 soru. Bir bölüme ya da doğrudan bir konuya gir; soruyu önce kendin çöz, sonra çözümü adım adım aç.',
+  tr: { ttl:'FIZ1001 · Dersler ve Sınav Çözümleri', lead:'Dersler: 11 haftanın etkileşimli dersleri ve PDF slaytları. Final: 2015–2023 final ve mazeret sınavlarından 65 soru, tüm konular. 1. Arasınav: 2014–2019 arası 16 sınav, 373 soru. 2. Arasınav: momentum, kütle merkezi ve sabit eksen etrafında dönme, 30 soru. Bir bölüme ya da doğrudan bir konuya gir; soruyu önce kendin çöz, sonra çözümü adım adım aç.',
         finK:'FİNAL · 65 SORU', finT:'Tüm konular: kinematikten salınımlara', finRows:[['Kinematik ve Newton yasaları',8,3],['İş ve enerji',7,20],['Momentum, çarpışmalar ve kütle merkezi',9,35],['Sabit eksen etrafında dönme',9,54],['Yuvarlanma',8,73],['Açısal momentum',8,90],['Statik denge',8,107],['Salınımlar',8,124]],
         mt2K:'2. ARASINAV · 30 SORU', mt2T:'Momentum, Kütle Merkezi ve Dönme', mt2Rows:[['Momentum ve itme',5,4],['Çarpışmalar',5,14],['Kütle merkezi',5,25],['Açısal kinematik',5,36],['Eylemsizlik momenti',3,46],['Dönme enerjisi',2,52],['Tork ve τ = Iα',3,56],['Yuvarlanma',2,62]], mt1K:'1. Arasınav',
         meta:'<b>Prof. Dr. Bora Işıldak</b> · Fizik Bölümü · Yıldız Teknik Üniversitesi',
         go:'Sorulara git', q:'soru', wk:'Hafta',
-        lecK:'DERSLER · 11 HAFTA', lecT:'Haftalık dersler', lecD:'Her hafta: etkileşimli ders (ders ve problem oturumu), PDF slaytlar ve varsa ders notu. Ders dili İngilizce.', lecDeck:'Ders', lecPdf:'Slaytlar', lecNotes:'Not',
+        lecK:'DERSLER · 11 HAFTA', lecT:'Haftalık dersler', lecD:'Her hafta: etkileşimli ders (ders ve problem oturumu) ve PDF slaytlar. Ders dili İngilizce.', lecDeck:'Ders', lecPdf:'Slaytlar',
         notesK:'DERS NOTU · TR/EN', notesT:'Hava Sürtünmeli Eğik Atış',
         notesD:'Doğrusal sürtünme modeli: kapalı çözüm, menzil–tepe–en iyi açı karşılaştırması, çözümlü örnek, 6 şekil.',
         notesGo:'Notu aç',
         note:'Her soruda önce şıkkı seçersin, sonra <code>→</code> ile çözüm adımları açılır. 1. Arasınav çözümleri Claude Opus 5.5, 2. Arasınav çözümleri Claude Fable 5.2 ile denetlendi; final çözümleri Claude Opus 5.5 ile yazıldı, GPT-6.3 Astra (Codex) ile bağımsız olarak denetlendi; şekiller el çizimi SVG. Dosyalar tek parça, internet bağlantısı gerekmez.' },
-  en: { ttl:'FIZ1001 · Lectures and Exam Solutions', lead:'Lectures: the interactive lectures, PDF slides and lecture notes of all 11 weeks. Final: 65 questions from the 2015–2023 final and make-up exams, all topics. Midterm 1: 16 exams 2014–2019, 373 questions. Midterm 2: momentum, centre of mass and rotation about a fixed axis, 30 questions. Open a part or jump to a single topic; try the question first, then open the solution step by step.',
+  en: { ttl:'FIZ1001 · Lectures and Exam Solutions', lead:'Lectures: the interactive lectures and PDF slides of all 11 weeks. Final: 65 questions from the 2015–2023 final and make-up exams, all topics. Midterm 1: 16 exams 2014–2019, 373 questions. Midterm 2: momentum, centre of mass and rotation about a fixed axis, 30 questions. Open a part or jump to a single topic; try the question first, then open the solution step by step.',
         finK:'FINAL · 65 QUESTIONS', finT:'All topics: from kinematics to oscillations', finRows:[['Kinematics and Newton\'s laws',8,3],['Work and energy',7,20],['Momentum, collisions and centre of mass',9,35],['Rotation about a fixed axis',9,54],['Rolling',8,73],['Angular momentum',8,90],['Static equilibrium',8,107],['Oscillations',8,124]],
         mt2K:'MIDTERM 2 · 30 QUESTIONS', mt2T:'Momentum, Centre of Mass and Rotation', mt2Rows:[['Momentum and impulse',5,4],['Collisions',5,14],['Centre of mass',5,25],['Angular kinematics',5,36],['Moment of inertia',3,46],['Rotational energy',2,52],['Torque and τ = Iα',3,56],['Rolling',2,62]], mt1K:'Midterm 1',
         meta:'<b>Prof. Dr. Bora Işıldak</b> · Physics Department · Yildiz Technical University',
         go:'Go to questions', q:'questions', wk:'Week',
-        lecK:'LECTURES · 11 WEEKS', lecT:'Weekly lectures', lecD:'Each week: the interactive lecture (lecture and problem session), the PDF slides and, where available, the lecture notes.', lecDeck:'Lecture', lecPdf:'Slides', lecNotes:'Notes',
+        lecK:'LECTURES · 11 WEEKS', lecT:'Weekly lectures', lecD:'Each week: the interactive lecture (lecture and problem session) and the PDF slides.', lecDeck:'Lecture', lecPdf:'Slides',
         notesK:'LECTURE NOTE · TR/EN', notesT:'Projectile Motion with Air Drag',
         notesD:'Linear drag model: closed-form solution, range–apex–best-angle comparison, worked example, 6 figures.',
         notesGo:'Open the note',
@@ -158,7 +158,7 @@ function render(){
       <h3>${esc(t.lecT)}</h3>
       <p style="font-size:15px;line-height:1.5;color:var(--mut);margin:0 0 8px">${esc(t.lecD)}</p>
       <ul class="lr">${LECT.slice().reverse().map(r => `<li><a class="lt" href="FIZ1001_Week${r[0]}.html"><b>${t.wk} ${r[0]}</b><span>${esc(lang==='tr'?r[1]:r[2])}</span></a>
-        <span class="lx"><a href="FIZ1001_Week${r[0]}.html">${t.lecDeck}</a>${r[3]?`<a href="FIZ1001_Week${r[0]}_slides.pdf">${t.lecPdf}</a>`:''}${r[4]?`<a href="FIZ1001_Week${r[0]}_Notes.pdf">${t.lecNotes}</a>`:''}<i>S&amp;J ${r[5]}</i></span></li>`).join('')}</ul>
+        <span class="lx"><a href="FIZ1001_Week${r[0]}.html">${t.lecDeck}</a>${r[3]?`<a href="FIZ1001_Week${r[0]}_slides.pdf">${t.lecPdf}</a>`:''}<i>S&amp;J ${r[5]}</i></span></li>`).join('')}</ul>
     </div>`;
   const f3 = DECK3[lang];
   const finCard = `<div class="wk" style="--p:#f9e4ee;--pl:#f0c6da;--pd:#3a2230;--pdl:#5e3a4f">
