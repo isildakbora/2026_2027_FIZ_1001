@@ -2298,7 +2298,7 @@ scene('p1', {
     ball('p1-sol', TA, false); ball('p1-hol', TB, true);
     // legend and stopwatch (top-left corner)
     h.circle('p1-ic1', 44, 112, 14, 'k-soft'); h.text('p1-lg1', 70, 120, 'solid, k = 2/5', 'c-text');
-    const ic2 = h.circle('p1-ic2', 44, 156, 14, 'k-thin c-concept'); ic2.style.strokeWidth = 6; h.text('p1-lg2', 70, 164, 'hollow, k = 2/3', 'c-text');
+    const ic2 = h.circle('p1-ic2', 44, 156, 14, 'k-thin c-concept'); ic2.style.strokeWidth = 6; h.text('p1-lg2', 70, 164, 'hollow, k = 3/5', 'c-text');
     const sw = h.group('p1-sw'); h.rect(null, 24, 20, 190, 50, 'k-panel', sw); h.text('p1-swt', 40, 54, 't = 0.00 s', 'mono c-text', sw);
     // free-body diagram on a ghost of the solid ball at s = 2.0 m
     const g0 = C(TA, 2.0), P = [g0[0] - R * n[0], g0[1] - R * n[1]];

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIZ1001 · Make-up class</title>
+<style>
+:root{--bg:#0c0e11;--panel:#15181d;--edge:#272c33;--text:#f1f2ef;--muted:#9ba2aa;--amber:#f6c231;--green:#3fd19b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:15px/1.4 "Instrument Sans","Helvetica Neue",Arial,sans-serif}
+#app{display:grid;grid-template-columns:320px minmax(0,1fr);height:100vh}
+body.nolist #app{grid-template-columns:minmax(0,1fr)}
+body.nolist #list{display:none}
+#list{overflow:auto;border-right:1px solid var(--edge);background:var(--panel);padding:14px 10px}
+#list h1{font-size:15px;margin:0 6px 10px;letter-spacing:.02em}
+#list h2{font-size:12px;color:var(--amber);text-transform:uppercase;letter-spacing:.06em;margin:16px 6px 6px}
+#list button{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:8px;color:var(--text);font:inherit;padding:7px 8px;cursor:pointer}
+#list button:hover{background:#1d2127}
+#list button.on{background:#232830;outline:1px solid var(--amber)}
+#list button.done .t{color:var(--muted)}
+#list button[disabled]{opacity:.4;cursor:default}
+#list .n{flex:0 0 34px;color:var(--muted);font-variant-numeric:tabular-nums}
+#list .t{flex:1}
+#list .m{color:var(--muted);font-variant-numeric:tabular-nums}
+#main{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;min-width:0;min-height:0}
+#stage{min-width:0;overflow:hidden;min-height:0;display:flex;align-items:center;justify-content:center;background:#000}
+video{width:100%;height:100%;object-fit:contain;background:var(--bg)}
+#bar{display:flex;gap:18px;align-items:center;padding:8px 14px;border-top:1px solid var(--edge);background:var(--panel);font-variant-numeric:tabular-nums}
+#title{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#step,#clock{color:var(--muted);white-space:nowrap}
+#clock b{color:var(--text)}
+#keys{margin-left:auto;color:var(--muted);font-size:13px;white-space:nowrap}
+kbd{border:1px solid var(--edge);border-radius:4px;padding:0 5px;font:inherit;color:var(--text)}
+body.full #bar{display:none}
+</style>
+</head>
+<body>
+<div id="app">
+  <nav id="list"></nav>
+  <div id="main">
+    <div id="stage"><video id="v" muted playsinline preload="auto"></video></div>
+    <div id="bar">
+      <span id="title"></span><span id="step"></span><span id="clock"></span>
+      <span id="keys"><kbd>→</kbd> next step · <kbd>←</kbd> back · <kbd>↓</kbd><kbd>↑</kbd> next/previous video · <kbd>R</kbd> replay · <kbd>M</kbd> list · <kbd>F</kbd> full screen</span>
+    </div>
+  </div>
+</div>
+<script src="media/manifest.js"></script>
+<script>
+// One mp4 per scene. A scene is a chain of steps; step j ends at stops[j] seconds. The player plays one step
+// per key press and pauses 0.3 s before the stop time, inside the still frame that every step ends with.
+const L = (window.LESSON || []);
+const v = document.getElementById('v');
+let i = -1, k = 0, raf = 0, t0 = 0;
+const hold = j => Math.max(0, L[i].stops[j] - 0.3);
+const avail = n => L[n] && L[n].src;
+
+function list() {
+  const el = document.getElementById('list');
+  let html = '<h1>Make-up class</h1>', block = '', q = 0, total = 0;
+  L.forEach((it, n) => {
+    if (it.block !== block) { block = it.block; html += `<h2>${block}</h2>`; }
+    const tag = it.kind === 'problem' ? `Q${++q}` : 'idea';
+    total += it.min;
+    html += `<button data-n="${n}" ${it.src ? '' : 'disabled'}><span class="n">${tag}</span><span class="t">${it.title}</span><span class="m">${it.min}′</span></button>`;
+  });
+  el.innerHTML = html + `<h2>Plan: ${total} min</h2>`;
+  el.onclick = e => { const b = e.target.closest('button'); if (b && !b.disabled) load(+b.dataset.n); };
+}
+
+function paint() {
+  const it = L[i];
+  document.querySelectorAll('#list button').forEach(b => {
+    b.classList.toggle('on', +b.dataset.n === i);
+    b.classList.toggle('done', +b.dataset.n < i);
+  });
+  document.querySelector('#list button.on')?.scrollIntoView({block: 'nearest'});
+  document.getElementById('title').textContent = it.title;
+  document.getElementById('step').textContent = `step ${k} / ${it.stops.length}`;
+}
+
+function load(n, atEnd) {
+  cancelAnimationFrame(raf);
+  i = n; k = atEnd ? L[i].stops.length : 0;
+  v.src = L[i].src;
+  v.addEventListener('loadedmetadata', () => { if (atEnd) v.currentTime = hold(k - 1); else next(); }, {once: true});
+  paint();
+}
+
+function next() {
+  const it = L[i];
+  if (!t0) t0 = Date.now();
+  if (!v.paused) {                      // pressed while playing: jump to the end of this step
+    cancelAnimationFrame(raf); v.pause(); v.currentTime = hold(k); k++; paint(); return;
+  }
+  if (k >= it.stops.length) {           // scene finished: go to the next rendered scene
+    for (let n = i + 1; n < L.length; n++) if (avail(n)) return load(n);
+    return;
+  }
+  const target = hold(k);
+  v.play();
+  (function tick() {
+    if (v.currentTime >= target || v.ended) { v.pause(); k++; paint(); }
+    else raf = requestAnimationFrame(tick);
+  })();
+}
+
+function prev() {
+  cancelAnimationFrame(raf); v.pause();
+  if (k > 1) { k--; v.currentTime = hold(k - 1); paint(); }
+  else { for (let n = i - 1; n >= 0; n--) if (avail(n)) return load(n, true); }
+}
+
+function replay() {                     // play the current step again from its start
+  cancelAnimationFrame(raf); v.pause();
+  if (k > 0) k--;
+  v.currentTime = k ? L[i].stops[k - 1] : 0;
+  next();
+}
+
+function jump(d) { for (let n = i + d; n >= 0 && n < L.length; n += d) if (avail(n)) return load(n); }
+
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const a = {ArrowRight: next, ' ': next, PageDown: next, ArrowLeft: prev, PageUp: prev,
+             ArrowDown: () => jump(1), ArrowUp: () => jump(-1), r: replay, R: replay,
+             m: () => document.body.classList.toggle('nolist'), M: () => document.body.classList.toggle('nolist'),
+             f: full, F: full}[e.key];
+  if (a) { e.preventDefault(); a(); }
+});
+v.addEventListener('click', next);
+function full() { document.fullscreenElement ? document.exitFullscreen() : document.getElementById('main').requestFullscreen(); }
+document.addEventListener('fullscreenchange', () => document.body.classList.toggle('full', !!document.fullscreenElement));
+
+setInterval(() => {
+  if (i < 0) return;
+  const s = t0 ? Math.floor((Date.now() - t0) / 1000) : 0;
+  const plan = L.slice(0, i + 1).reduce((a, it) => a + it.min, 0);
+  document.getElementById('clock').innerHTML =
+    `<b>${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}</b> elapsed · plan to the end of this video: ${plan} min`;
+}, 500);
+
+list();
+const want = parseInt(location.hash.slice(1), 10) - 1;      // index.html#3 opens the third video
+const first = avail(want) ? want : L.findIndex(it => it.src);
+if (first >= 0) { i = first; k = 0; v.src = L[i].src; paint(); }   // waits for the first key press
+else document.getElementById('title').textContent = 'No video rendered yet';
+</script>
+</body>
+</html>
